@@ -7,6 +7,7 @@ ARG DEBIAN_BASE_PKGS="apt-utils make pkg-config git curl file tar bzip2 xz-utils
 ARG DEBIAN_MINGW_PKGS="gcc-mingw-w64-x86-64 g++-mingw-w64-x86-64 binutils-mingw-w64-x86-64 mingw-w64-tools"
 ARG DEBIAN_WEBKIT41_GUI_PKGS="build-essential libgtk-3-dev libwebkit2gtk-4.1-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev libgstreamer-plugins-bad1.0-dev gstreamer1.0-plugins-good gstreamer1.0-plugins-ugly libasound2-dev libpulse-dev libsecret-1-dev libgspell-1-dev libunwind-dev libnotify-dev libcurl4-openssl-dev libgl1-mesa-dev libglu1-mesa-dev freeglut3-dev libsm-dev libxtst-dev"
 ARG WX_COMMON_OPTS="--disable-shared --enable-optimise --disable-debug --disable-debug_info --disable-debug_flag --disable-tests --disable-sys-libs --with-cxx=20 --enable-mediactrl --enable-stc --enable-aui --enable-propgrid --enable-ribbon --enable-richtext --enable-xrc --with-opengl"
+ARG WX_LINUX_OPTS="--with-gtk=3 --without-wayland --with-libcurl"
 ARG WX_MINGW_OPTS="--with-msw --enable-accessibility --with-winhttp"
 ARG MINGW_TARGET="x86_64-w64-mingw32"
 ARG WITH_WEBVIEW=false
@@ -122,6 +123,7 @@ ARG WX_VERSION
 ARG ALMA_GUI_PKGS
 ARG WX_COMMON_OPTS
 ARG WITH_WEBVIEW
+ARG WX_LINUX_OPTS
 ENV LDFLAGS="-static-libgcc -static-libstdc++" \
     CXXFLAGS="-static-libgcc -static-libstdc++" \
     CFLAGS="-static-libgcc"
@@ -133,8 +135,8 @@ RUN --mount=type=cache,target=/var/cache/dnf,sharing=locked,id=dnf-amd64 \
     fi
 WORKDIR /opt/wxWidgets-${WX_VERSION}
 RUN mkdir build-static-release && cd build-static-release && \
-    webview_opt=""; [ "${WITH_WEBVIEW}" = "true" ] && webview_opt="--enable-webview"; \
-    ../configure --prefix=/opt/wx-linux-amd64 ${WX_COMMON_OPTS} ${webview_opt} --with-gtk=3 --with-libcurl > /dev/null && \
+    if [ "${WITH_WEBVIEW}" = "true" ]; then webview_opt="--enable-webview"; else webview_opt="--disable-webview"; fi; \
+    ../configure --prefix=/opt/wx-linux-amd64 ${WX_COMMON_OPTS} ${webview_opt} ${WX_LINUX_OPTS} > /dev/null && \
     make -j$(nproc) > /dev/null && make install > /dev/null
 
 FROM --platform=linux/arm64 base-arm64 AS wx-linux-arm64
@@ -142,6 +144,7 @@ ARG WX_VERSION
 ARG ALMA_GUI_PKGS
 ARG WX_COMMON_OPTS
 ARG WITH_WEBVIEW
+ARG WX_LINUX_OPTS
 ENV LDFLAGS="-static-libgcc -static-libstdc++" \
     CXXFLAGS="-static-libgcc -static-libstdc++" \
     CFLAGS="-static-libgcc"
@@ -154,7 +157,7 @@ RUN --mount=type=cache,target=/var/cache/dnf,sharing=locked,id=dnf-arm64 \
 WORKDIR /opt/wxWidgets-${WX_VERSION}
 RUN mkdir build-static-release && cd build-static-release && \
     if [ "${WITH_WEBVIEW}" = "true" ]; then webview_opt="--enable-webview"; else webview_opt="--disable-webview"; fi; \
-    ../configure --prefix=/opt/wx-linux-arm64 ${WX_COMMON_OPTS} ${webview_opt} --with-gtk=3 --with-libcurl > /dev/null && \
+    ../configure --prefix=/opt/wx-linux-arm64 ${WX_COMMON_OPTS} ${webview_opt} ${WX_LINUX_OPTS} > /dev/null && \
     make -j$(nproc) > /dev/null && make install > /dev/null
 
 FROM --platform=linux/amd64 base-ubuntu-amd64 AS wx-mingw64
@@ -184,6 +187,7 @@ FROM --platform=linux/amd64 base-ubuntu2204-amd64 AS wx-linux-amd64-webkit41
 ARG WX_VERSION
 ARG DEBIAN_WEBKIT41_GUI_PKGS
 ARG WX_COMMON_OPTS
+ARG WX_LINUX_OPTS
 ENV LDFLAGS="-static-libgcc -static-libstdc++" \
     CXXFLAGS="-static-libgcc -static-libstdc++" \
     CFLAGS="-static-libgcc"
@@ -193,14 +197,14 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked,id=apt-ubuntu22-amd6
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${DEBIAN_WEBKIT41_GUI_PKGS} > /dev/null
 WORKDIR /opt/wxWidgets-${WX_VERSION}
 RUN mkdir build-static-release && cd build-static-release && \
-    if [ "${WITH_WEBVIEW}" = "true" ]; then webview_opt="--enable-webview"; else webview_opt="--disable-webview"; fi; \
-    ../configure --prefix=/opt/wx-linux-amd64 ${WX_COMMON_OPTS} ${webview_opt} --with-gtk=3 --with-libcurl > /dev/null && \
+    ../configure --prefix=/opt/wx-linux-amd64-webkit41 ${WX_COMMON_OPTS} --enable-webview ${WX_LINUX_OPTS} > /dev/null && \
     make -j$(nproc) > /dev/null && make install > /dev/null
 
 FROM --platform=linux/arm64 base-ubuntu2204-arm64 AS wx-linux-arm64-webkit41
 ARG WX_VERSION
 ARG DEBIAN_WEBKIT41_GUI_PKGS
 ARG WX_COMMON_OPTS
+ARG WX_LINUX_OPTS
 ENV LDFLAGS="-static-libgcc -static-libstdc++" \
     CXXFLAGS="-static-libgcc -static-libstdc++" \
     CFLAGS="-static-libgcc"
@@ -210,7 +214,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked,id=apt-ubuntu22-arm6
     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ${DEBIAN_WEBKIT41_GUI_PKGS} > /dev/null
 WORKDIR /opt/wxWidgets-${WX_VERSION}
 RUN mkdir build-static-release && cd build-static-release && \
-    ../configure --prefix=/opt/wx-linux-arm64-webkit41 ${WX_COMMON_OPTS} --enable-webview --with-gtk=3 --with-libcurl > /dev/null && \
+    ../configure --prefix=/opt/wx-linux-arm64-webkit41 ${WX_COMMON_OPTS} --enable-webview ${WX_LINUX_OPTS} > /dev/null && \
     make -j$(nproc) > /dev/null && make install > /dev/null
 
 # Packaging tools layered on top of each wx build
