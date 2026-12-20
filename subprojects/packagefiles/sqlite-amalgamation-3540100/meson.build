@@ -115,11 +115,14 @@ foreach signed : ['', 'u']
   endforeach
 endforeach
 
-foreach f : ['malloc_usable_size', 'posix_fallocate', 'strchrnul', 'strerror_r']
+foreach f : ['malloc_usable_size', 'posix_fallocate', 'strerror_r']
   if cc.has_function(f)
     sqlite_args += '-DHAVE_' + f.to_upper()
   endif
 endforeach
+if cc.has_function('strchrnul', prefix : '#include <string.h>')
+  sqlite_args += '-DHAVE_STRCHRNUL'
+endif
 if cc.has_function(
   'isnan',
   dependencies: libm,
