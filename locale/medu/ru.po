@@ -1,0 +1,254 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "&File"
+msgstr "&Файл"
+
+msgid "&View"
+msgstr "&Вид"
+
+msgid "&Help"
+msgstr "&Справка"
+
+msgid "&Window"
+msgstr "&Окно"
+
+msgid "Full Screen\tF11"
+msgstr "Полноэкранный режим\tF11"
+
+msgid "Select a drive or choose a folder to analyze:"
+msgstr "Выберите диск или папку для анализа:"
+
+msgid "Refresh"
+msgstr "Обновить"
+
+msgid "Browse Folder..."
+msgstr "Выбрать папку..."
+
+msgid "Analyze"
+msgstr "Анализировать"
+
+msgid "Choose a folder to analyze"
+msgstr "Выберите папку для анализа"
+
+msgid "Home"
+msgstr "Домашняя папка"
+
+msgid "Scanning %s"
+msgstr "Сканирование %s"
+
+msgid "Preparing to scan..."
+msgstr "Подготовка к сканированию..."
+
+msgid "Scan progress"
+msgstr "Ход сканирования"
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Cancelling..."
+msgstr "Отмена..."
+
+msgid "Scan results - %s"
+msgstr "Результаты сканирования - %s"
+
+msgid "Scan failed"
+msgstr "Ошибка сканирования"
+
+msgid "Failed to create a temporary database file."
+msgstr "Не удалось создать временный файл базы данных."
+
+msgid "Failed to open the scan database."
+msgstr "Не удалось открыть базу данных сканирования."
+
+msgid "Folders"
+msgstr "Папки"
+
+msgid "Files"
+msgstr "Файлы"
+
+msgid "Name"
+msgstr "Имя"
+
+msgid "Size"
+msgstr "Размер"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Show in Explorer"
+msgstr "Показать в проводнике"
+
+msgid "Show in Finder"
+msgstr "Показать в Finder"
+
+msgid "Show in File Manager"
+msgstr "Показать в файловом менеджере"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Move to Trash"
+msgstr "В корзину"
+
+msgid "Move to Trash failed"
+msgstr "Ошибка перемещения в корзину"
+
+msgid "Failed to move '%s' to the Trash."
+msgstr "Не удалось переместить «%s» в корзину."
+
+msgid "Permanently delete '%s'?\n\nThis cannot be undone."
+msgstr "Удалить «%s» безвозвратно?\n\nЭто действие нельзя отменить."
+
+msgid "Delete permanently"
+msgstr "Удалить безвозвратно"
+
+msgid "Delete failed"
+msgstr "Ошибка удаления"
+
+msgid "Failed to delete '%s': %s"
+msgstr "Не удалось удалить «%s»: %s"
+
+msgid "Failed to delete the selected item."
+msgstr "Не удалось удалить выбранный объект."
+
+msgid "Failed to create a temporary file."
+msgstr "Не удалось создать временный файл."
+
+msgid "Failed to start the administrator helper."
+msgstr "Не удалось запустить вспомогательный процесс."
+
+msgid "Loading..."
+msgstr "Загрузка..."
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "File"
+msgstr "Файл"
+
+msgid "Symbolic link"
+msgstr "Символическая ссылка"
+
+msgid "Hard link"
+msgstr "Жёсткая ссылка"
+
+msgid "Unknown"
+msgstr "Неизвестно"
+
+msgid "Error"
+msgstr "Ошибка"
+
+msgid "Warning"
+msgstr "Предупреждение"
+
+msgid "Directory '%s' couldn't be created"
+msgstr "Не удалось создать каталог '%s'"
+
+msgid "Failed to open '%s' for writing"
+msgstr "Не удалось открыть '%s' для записи"
+
+msgid "Application '%s' is already running."
+msgstr "Приложение %s уже запущено."
+
+msgid "Unhandled exception: %s"
+msgstr "Необработанное исключение: %s"
+
+msgid "Unknown exception"
+msgstr "Неизвестное исключение"
+
+msgid "Saving results..."
+msgstr "Сохранение результатов..."
+
+msgid "Building index..."
+msgstr "Построение индекса..."
+
+msgid "Preparing results..."
+msgstr "Подготовка результатов..."
+
+msgid "Size on disk"
+msgstr "Размер на диске"
+
+msgid "macOS metadata"
+msgstr "Метаданные macOS"
+
+msgid "Scanned: %s, %s files"
+msgstr "Просканировано: %s, файлов: %s"
+
+msgid "%s on disk, %s files, %s folders"
+msgstr "%s на диске, файлов: %s, папок: %s"
+
+msgid "Loading folder contents: %s"
+msgstr "Загрузка содержимого папки: %s"
+
+msgid "Run with administrator privileges"
+msgstr "Запустить с правами администратора"
+
+msgid "The administrator helper was not found: %s"
+msgstr "Не найден вспомогательный процесс для прав администратора: %s"
+
+msgid "Failed to start the administrator scan helper."
+msgstr "Не удалось запустить вспомогательный процесс сканирования."
+
+msgid "The administrator scan helper ended unexpectedly (exit code %d)."
+msgstr "Вспомогательный процесс сканирования завершился неожиданно (код выхода %d)."
+
+msgid "Failed to create the scan progress file."
+msgstr "Не удалось создать файл хода сканирования."
+
+msgid "Administrator privileges are required to scan the selected disk."
+msgstr "Для сканирования выбранного диска требуются права администратора."
+
+msgid "Administrator privileges are required to update the scan results."
+msgstr "Для обновления результатов сканирования требуются права администратора."
+
+msgid "Administrator privileges are required to permanently delete the selected item."
+msgstr "Для безвозвратного удаления выбранного объекта требуются права администратора."
+
+msgid "Item not found"
+msgstr "Объект не найден"
+
+msgid "This item is already in the Trash."
+msgstr "Этот объект уже находится в корзине."
+
+msgid "This item has already been deleted."
+msgstr "Этот объект уже удалён."
+
+msgid "The selected item no longer exists."
+msgstr "Выбранного объекта больше нет."
+
+msgid "Run the scan with administrator privileges. The system may ask for confirmation again when the scan or its results are refreshed."
+msgstr "Сканировать с правами администратора. При запуске сканирования и обновлении результатов система может снова запросить подтверждение."
+
+msgid "Refresh the list of available drives and folders"
+msgstr "Обновить список доступных дисков и папок"
+
+msgid "Scan the selected drive or folder"
+msgstr "Сканировать выбранный диск или папку"
+
+msgid "Cancel the current scan"
+msgstr "Отменить текущее сканирование"
+
+msgid "Folders in the scan results. Expand a folder to load its subfolders."
+msgstr "Папки в результатах сканирования. Раскройте папку, чтобы загрузить вложенные папки."
+
+msgid "Files and symbolic links in the selected folder."
+msgstr "Файлы и символические ссылки в выбранной папке."
+
+msgid "Re-scan and update the results. If the scan was elevated, administrator privileges will be requested again."
+msgstr "Пересканировать и обновить результаты. Если сканирование выполнялось с правами администратора, они будут запрошены снова."
+
+msgid "Show the selected item in the file manager."
+msgstr "Показать выбранный объект в файловом менеджере."
+
+msgid "Move the selected item to the Trash. This requires refreshing the scan; for an elevated scan, administrator privileges will be requested again."
+msgstr "Переместить выбранный объект в корзину. После этого потребуется обновить результаты сканирования; если сканирование выполнялось с правами администратора, они будут запрошены снова."
+
+msgid "Permanently delete the selected item. Requires confirmation and refreshing the scan; for an elevated scan, administrator privileges will be requested again."
+msgstr "Безвозвратно удалить выбранный объект. Потребуется подтверждение и обновление результатов сканирования; если сканирование выполнялось с правами администратора, они будут запрошены снова."
+
+msgid "Close the administrator permission dialog to cancel the scan."
+msgstr "Закройте системный диалог запроса прав, чтобы отменить сканирование."

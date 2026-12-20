@@ -1,0 +1,8 @@
+#include "version.h"
+
+const char* APP_NAME = "@PROJECT_NAME@";
+const char* APP_VERSION = "@PROJECT_VERSION@";
+const char* APP_REVISION = "@PROJECT_REVISION@";
+const char* APP_VENDOR = "@APP_VENDOR@";
+const char* APP_DESCRIPTION = "@APP_DESCRIPTION@";
+const char* APP_COPYRIGHT = "@APP_COPYRIGHT@";

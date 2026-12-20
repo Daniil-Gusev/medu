@@ -1,0 +1,2 @@
+option('sqlite', type: 'combo', choices: ['auto', 'system', 'builtin'], value: 'builtin', description: 'Enable SQLite world data source')
+option('with_webview', type: 'boolean', value: false, description: 'Build with wxWebView component')
