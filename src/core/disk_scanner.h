@@ -6,7 +6,6 @@
 #include <chrono>
 #include <cstddef>
 #include <cstdint>
-#include <filesystem>
 #include <functional>
 #include <memory>
 #include <string>
@@ -14,6 +13,7 @@
 #include <unordered_map>
 #include <unordered_set>
 
+#include "core/fs.h"
 #include "core/mount_policy.h"
 #include "core/scan_database.h"
 #include "core/scanner.h"
@@ -48,10 +48,10 @@ private:
         int64_t disk_size = 0;
     };
 
-    void ScanThread(std::filesystem::path rootPath, std::string databasePath);
-    SubtreeSize ScanDirectory(const std::filesystem::path& path, int64_t nodeId,
+    void ScanThread(fs::path rootPath, std::string databasePath);
+    SubtreeSize ScanDirectory(const fs::path& path, int64_t nodeId,
                               bool isRoot = false);
-    ScanNode CreateNode(const std::filesystem::path& path, int64_t parentId);
+    ScanNode CreateNode(const fs::path& path, int64_t parentId);
     void RecordEntry(const ScanNode& node, int64_t& subdirCount,
                      SubtreeSize& total);
     void CommitBatchIfNeeded();
@@ -68,7 +68,7 @@ private:
     std::chrono::steady_clock::time_point m_lastReport;
 
 #ifdef __WXMSW__
-    int64_t ClusterSize(const std::filesystem::path& path, int64_t deviceId);
+    int64_t ClusterSize(const fs::path& path, int64_t deviceId);
     std::unordered_map<int64_t, int64_t> m_clusterSizes;
 #endif
 

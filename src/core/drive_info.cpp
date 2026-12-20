@@ -4,11 +4,11 @@
 #include <wx/translation.h>
 
 #include <algorithm>
-#include <filesystem>
 #include <map>
 #include <string>
 #include <unordered_set>
 
+#include "core/fs.h"
 #include "core/path_utils.h"
 
 #ifdef __WXMSW__
@@ -22,8 +22,6 @@
 #else
 #include <mntent.h>
 #endif
-
-namespace fs = std::filesystem;
 
 #ifdef __WXMSW__
 

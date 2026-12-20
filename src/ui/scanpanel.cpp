@@ -13,12 +13,12 @@
 
 #include <chrono>
 #include <exception>
-#include <filesystem>
 #include <fstream>
 #include <string>
 #include <vector>
 
 #include "core/elevated_helper.h"
+#include "core/fs.h"
 #include "core/path_utils.h"
 #include "core/protected_paths.h"
 #include "core/trash.h"
@@ -432,8 +432,8 @@ bool ScanPanel::ReportIfMissing(const wxString& path) {
     }
     std::error_code error;
     const auto status =
-        std::filesystem::symlink_status(pathutil::ToFsPath(path), error);
-    if (status.type() == std::filesystem::file_type::not_found ||
+        fs::symlink_status(pathutil::ToFsPath(path), error);
+    if (status.type() == fs::file_type::not_found ||
         error == std::errc::no_such_file_or_directory) {
         wxMessageBox(_("The selected item no longer exists."), _("Item not found"),
                      wxOK | wxICON_INFORMATION, this);
@@ -464,7 +464,7 @@ void ScanPanel::ShowDeleteError(const wxString& path, const wxString& detail) {
 
 void ScanPanel::DeletePermanently(const wxString& path) {
     std::error_code error;
-    std::filesystem::remove_all(pathutil::ToFsPath(path), error);
+    fs::remove_all(pathutil::ToFsPath(path), error);
     if (!error) {
         if (m_removedCallback) m_removedCallback(path, false);
         RefreshResults();

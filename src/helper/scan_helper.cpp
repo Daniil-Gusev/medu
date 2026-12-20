@@ -4,11 +4,11 @@
 
 #include <atomic>
 #include <cstdio>
-#include <filesystem>
 #include <fstream>
 #include <string>
 
 #include "core/disk_scanner.h"
+#include "core/fs.h"
 #include "core/path_utils.h"
 #include "core/protected_paths.h"
 
@@ -16,7 +16,7 @@ namespace {
 
 bool FileExists(const std::string& path) {
     std::error_code error;
-    return std::filesystem::exists(path, error);
+    return fs::exists(path, error);
 }
 
 std::string SingleLine(std::string text) {
@@ -79,7 +79,7 @@ int RunDelete(const wxString& path, const std::string& resultPath) {
         if (out) out << "E Protected system path.\n";
         return 1;
     }
-    std::filesystem::remove_all(pathutil::ToFsPath(path), error);
+    fs::remove_all(pathutil::ToFsPath(path), error);
     std::ofstream out(resultPath, std::ios::binary | std::ios::trunc);
     if (error) {
         if (out)

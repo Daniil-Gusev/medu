@@ -19,6 +19,26 @@ endif
 wx_dep = dependency('wxwidgets', required: true, modules: wx_modules)
 dependencies += wx_dep
 
+std_filesystem_available = cpp.links('''
+#if defined(__APPLE__)
+#include <Availability.h>
+#endif
+#include <filesystem>
+#if defined(__APPLE__) && defined(__MAC_OS_X_VERSION_MIN_REQUIRED) && \
+    __MAC_OS_X_VERSION_MIN_REQUIRED < 101500
+#error std::filesystem requires macOS 10.15
+#endif
+int main() {
+    std::error_code error;
+    const std::filesystem::path path(".");
+    std::filesystem::exists(path, error);
+    return 0;
+}
+''', name: 'std::filesystem')
+if not std_filesystem_available
+    project_args += '-DMEDU_USE_GHC_FILESYSTEM'
+endif
+
 sqlite_opt = get_option('sqlite')
 if sqlite_opt == 'builtin'
     sqlite_sub = subproject('sqlite3', default_options: ['default_library=static', 'optimization=2', 'warning_level=3'])

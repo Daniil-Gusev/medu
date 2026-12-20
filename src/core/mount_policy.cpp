@@ -17,7 +17,7 @@ namespace {
 
 #ifndef __WXMSW__
 
-std::string NormalizeRootPath(const std::filesystem::path& root) {
+std::string NormalizeRootPath(const fs::path& root) {
     std::string text = pathutil::ToUtf8(root);
     while (text.size() > 1 && text.back() == '/') text.pop_back();
     return text;
@@ -29,7 +29,7 @@ std::string NormalizeRootPath(const std::filesystem::path& root) {
 
 class MacOSMountPolicy : public MountPolicy {
 public:
-    explicit MacOSMountPolicy(const std::filesystem::path& root) {
+    explicit MacOSMountPolicy(const fs::path& root) {
         const std::string rootPath = NormalizeRootPath(root);
         m_skipSystemVolumes = rootPath != "/System/Volumes" &&
                               !pathutil::IsPathInside(rootPath, "/System/Volumes");
@@ -86,7 +86,7 @@ private:
 class WindowsMountPolicy : public MountPolicy {
 public:
     explicit WindowsMountPolicy(
-        [[maybe_unused]] const std::filesystem::path& root) {}
+        [[maybe_unused]] const fs::path& root) {}
 
     bool ShouldDescend(const std::string&) const override { return true; }
 };
@@ -116,7 +116,7 @@ bool IsExcludedFsType(const std::string& fsType) {
 
 class LinuxMountPolicy : public MountPolicy {
 public:
-    explicit LinuxMountPolicy(const std::filesystem::path& root) {
+    explicit LinuxMountPolicy(const fs::path& root) {
         const std::string rootPath = NormalizeRootPath(root);
         std::ifstream mountinfo("/proc/self/mountinfo");
         if (!mountinfo.is_open()) {
@@ -154,7 +154,7 @@ private:
 }
 
 std::unique_ptr<MountPolicy> CreateMountPolicy(
-    const std::filesystem::path& root) {
+    const fs::path& root) {
 #ifdef __WXMAC__
     return std::make_unique<MacOSMountPolicy>(root);
 #elif defined(__WXMSW__)

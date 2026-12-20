@@ -3,12 +3,13 @@
 #include <wx/string.h>
 
 #include <cctype>
-#include <filesystem>
 #include <string>
+
+#include "core/fs.h"
 
 namespace pathutil {
 
-inline std::string ToUtf8(const std::filesystem::path& path) {
+inline std::string ToUtf8(const fs::path& path) {
 #ifdef __WXMSW__
     const std::u8string text = path.u8string();
     return std::string(reinterpret_cast<const char*>(text.data()), text.size());
@@ -17,15 +18,15 @@ inline std::string ToUtf8(const std::filesystem::path& path) {
 #endif
 }
 
-inline std::filesystem::path ToFsPath(const wxString& path) {
+inline fs::path ToFsPath(const wxString& path) {
 #ifdef __WXMSW__
-    return std::filesystem::path(path.ToStdWstring());
+    return fs::path(path.ToStdWstring());
 #else
-    return std::filesystem::path(std::string(path.ToUTF8()));
+    return fs::path(std::string(path.ToUTF8()));
 #endif
 }
 
-inline wxString ToWxString(const std::filesystem::path& path) {
+inline wxString ToWxString(const fs::path& path) {
     return wxString::FromUTF8(ToUtf8(path));
 }
 

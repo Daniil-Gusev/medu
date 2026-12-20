@@ -12,8 +12,6 @@
 #include <sys/stat.h>
 #endif
 
-namespace fs = std::filesystem;
-
 namespace {
 
 double SecondsSince(std::chrono::steady_clock::time_point from) {
