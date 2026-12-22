@@ -136,6 +136,7 @@ Section "Uninstall"
     Delete "$DESKTOP\${APP_NAME}.lnk"
     
     Delete "$INSTDIR\${APP_NAME}.exe"
+    Delete "$INSTDIR\${APP_NAME}-helper.exe"
     RMDir /r "$INSTDIR\locale"
     Delete "$INSTDIR\uninstall.exe"
     RMDir "$INSTDIR"

@@ -27,8 +27,9 @@ def make_portable_zip(name, version, arch, install_prefix, out_dir, dep_check_to
 
     shutil.copy2(exe_src, staging_dir / f"{name}.exe")
     helper_src = resolve_exe(f"{name}-helper", install_prefix)
-    if helper_src.exists():
-        shutil.copy2(helper_src, staging_dir / f"{name}-helper.exe")
+    if not helper_src.exists():
+        sys.exit(f"error: helper executable not found: {helper_src}")
+    shutil.copy2(helper_src, staging_dir / f"{name}-helper.exe")
     locale_src = install_prefix / "share" / "locale"
     if locale_src.exists():
         shutil.copytree(locale_src, staging_dir / "locale")
